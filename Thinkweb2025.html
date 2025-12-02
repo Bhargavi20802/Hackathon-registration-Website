@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThinkWeb 2025 Hackathon | Innovate the Future</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00f5d4; /* Teal */
+            --secondary: #00bbf9; /* Sky Blue */
+            --accent: #f15bb5; /* Pink */
+            --dark: #0a192f; /* Dark Blue */
+            --light: #e6f1ff; /* Off-white */
+            --gray: #ccd6f6; /* Light Grayish Blue */
+
+            /* New Vibrant Colors */
+            --vibrant-orange: #ffaa00; /* Orange */
+            --vibrant-purple: #9b59b6; /* Purple */
+            --vibrant-green: #2ecc71; /* Emerald Green */
+            --vibrant-red: #e74c3c; /* Red */
+            --vibrant-yellow: #feca57; /* Yellow */
+
+            --bg-gradient: linear-gradient(135deg, #0a192f 0%, #1a2a44 100%);
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --header-bg: rgba(10, 25, 47, 0.98);
+
+            /* More vibrant background gradients */
+            --colorful-bg-gradient-1: linear-gradient(135deg, #0a192f 0%, #1a2a44 50%, #002b55 100%);
+            --colorful-bg-gradient-2: linear-gradient(135deg, #0f2a4a 0%, #0a192f 100%);
+            --colorful-bg-gradient-3: linear-gradient(135deg, #001f3f 0%, #003366 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--colorful-bg-gradient-1); /* Applied colorful background */
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            background: linear-gradient(to right, var(--primary), var(--secondary), var(--vibrant-orange)); /* Gradient with new colors */
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+            color: var(--vibrant-orange); /* Highlighted H2 */
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--vibrant-green); /* Colorful underline */
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--accent);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 6rem 0;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        .logo-icon {
+            color: var(--vibrant-yellow); /* Changed logo icon color */
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: var(--light);
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--vibrant-green); /* Colorful navigation underline */
+            transition: width 0.3s ease;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            background: linear-gradient(45deg, rgba(0, 123, 255, 0.8), rgba(255, 107, 107, 0.8)), 
+                        url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            background-blend-mode: multiply; /* Blend background image with gradient */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-content h2 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            margin-bottom: 1.5rem;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: white;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .cta {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--dark);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 245, 212, 0.3);
+            border: 2px solid transparent;
+        }
+
+        .cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 245, 212, 0.4);
+            background: transparent;
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            padding: 1rem;
+            border-radius: 8px;
+            min-width: 80px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .countdown-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--vibrant-purple); /* Colorful countdown numbers */
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* About Section */
+        #about {
+            background: var(--colorful-bg-gradient-2); /* Applied colorful background */
+            position: relative;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-content {
+            position: relative;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 3px solid var(--vibrant-red); /* Colorful border for images */
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-features {
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-icon {
+            background: rgba(0, 245, 212, 0.1);
+            color: var(--vibrant-yellow); /* Colorful feature icons */
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            box-shadow: 0 0 15px rgba(254, 202, 87, 0.3);
+        }
+
+        .feature-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        /* Agenda Section */
+        #agenda {
+            background: var(--colorful-bg-gradient-3); /* Applied colorful background */
+        }
+
+        .agenda-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 1rem;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--gray);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .tab-btn.active {
+            background: var(--vibrant-purple); /* Active tab colorful */
+            color: var(--light);
+            border-color: var(--vibrant-purple);
+            box-shadow: 0 0 15px rgba(155, 89, 182, 0.4);
+        }
+
+        .tab-btn:hover:not(.active) {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .agenda-items {
+            display: none;
+        }
+
+        .agenda-items.active {
+            display: block;
+        }
+
+        .agenda-item {
+            background: var(--card-bg);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--vibrant-orange); /* Colorful agenda item border */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .agenda-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .agenda-time {
+            color: var(--vibrant-green); /* Colorful agenda time */
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .agenda-time i {
+            margin-right: 0.5rem;
+        }
+
+        .agenda-title {
+            font-size: 1.3rem;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .agenda-speaker {
+            color: var(--gray);
+            font-style: italic;
+        }
+
+        /* Speakers Section */
+        #speakers {
+            background: linear-gradient(to bottom, #0f2a4a 0%, var(--dark) 100%);
+            text-align: center;
+        }
+
+        .speakers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .speaker-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .speaker-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 245, 212, 0.1) 0%, transparent 70%);
+            transform: rotate(30deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+
+        .speaker-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border: 2px solid var(--vibrant-red); /* Colorful speaker card border on hover */
+        }
+
+        .speaker-card:hover::before {
+            opacity: 1;
+            animation: shine 3s infinite;
+        }
+
+        .speaker-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+            margin: 0 auto 1.5rem;
+            display: block;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 245, 212, 0.3);
+        }
+
+        .speaker-card:hover .speaker-img {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 245, 212, 0.5);
+            border-color: var(--vibrant-green); /* Colorful speaker image border on hover */
+        }
+
+        .speaker-name {
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .speaker-title {
+            color: var(--vibrant-yellow); /* Colorful speaker title */
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .speaker-bio {
+            margin-bottom: 1.5rem;
+        }
+
+        .speaker-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .speaker-social a {
+            color: var(--gray);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .speaker-social a:hover {
+            color: var(--vibrant-purple); /* Colorful social icons */
+            transform: translateY(-3px);
+        }
+
+        /* Venue Section */
+        #venue {
+            background: var(--colorful-bg-gradient-2); /* Applied colorful background */
+            position: relative;
+        }
+
+        .venue-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .venue-info {
+            position: relative;
+        }
+
+        .venue-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            height: 100%;
+            border: 3px solid var(--vibrant-purple); /* Colorful border for venue image */
+        }
+
+        .venue-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .venue-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .venue-details {
+            margin-top: 2rem;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-icon {
+            background: rgba(0, 245, 212, 0.1);
+            color: var(--vibrant-orange); /* Colorful detail icons */
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            box-shadow: 0 0 15px rgba(255, 170, 0, 0.3);
+        }
+
+        .detail-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        /* New Venue Section styles */
+        .venue-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .venue-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            padding: 2.5rem;
+            text-align: left;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .venue-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--vibrant-green); /* Colorful border on hover */
+        }
+
+        .venue-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .venue-card p {
+            color: var(--gray);
+            margin-bottom: 0.75rem;
+        }
+
+        .venue-card .fas {
+            margin-right: 0.75rem;
+            color: var(--vibrant-red); /* Colorful icon in venue card */
+        }
+
+        .venue-map-wrapper {
+            grid-column: 1 / -1; /* Span full width */
+            background: var(--card-bg);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            margin-top: 2rem;
+            border: 2px solid var(--vibrant-orange); /* Colorful map border */
+        }
+
+        .venue-map-wrapper iframe {
+            width: 100%;
+            height: 400px;
+            border: 0;
+            border-radius: 15px; /* Apply border-radius to iframe as well for consistency */
+        }
+
+        /* Registration Section */
+        #registration {
+            background: linear-gradient(to bottom, #0f2a4a 0%, var(--dark) 100%);
+            text-align: center;
+        }
+
+        .registration-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .registration-form {
+            background: var(--card-bg);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-top: 2rem;
+            text-align: left;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--vibrant-purple); /* Colorful focus border */
+            box-shadow: 0 0 0 3px rgba(155, 89, 182, 0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--vibrant-red); /* Colorful submit button */
+            color: var(--light);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .submit-btn:hover {
+            background: var(--vibrant-orange); /* Colorful submit button hover */
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 170, 0, 0.4);
+        }
+
+        /* Contact Section */
+        #contact {
+            background: var(--colorful-bg-gradient-3); /* Applied colorful background */
+            text-align: center;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: var(--vibrant-green); /* Colorful contact card border on hover */
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            color: var(--vibrant-yellow); /* Colorful contact icons */
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-card h4 {
+            margin-bottom: 1rem;
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--gray);
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--vibrant-purple); /* Colorful social link hover */
+            color: var(--light);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(155, 89, 182, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #071120;
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--vibrant-green); /* Colorful footer links */
+        }
+
+        .copyright {
+            color: var(--gray);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* Specific styling to remove dots from footer lists */
+        footer .footer-column ul {
+            list-style: none; /* Removes the dots/bullets */
+            padding: 0;
+            margin: 0;
+        }
+
+        footer .footer-column ul li {
+            margin-bottom: 0.5rem; /* Adjust spacing if needed */
+        }
+
+        /* Animations */
+        @keyframes shine {
+            0% {
+                transform: rotate(30deg) translate(-30%, -30%);
+            }
+            100% {
+                transform: rotate(30deg) translate(30%, 30%);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            background: var(--card-bg);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            border-left: 4px solid var(--vibrant-yellow); /* Colorful FAQ item border */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: white;
+            transition: background 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+            color: var(--vibrant-red); /* Colorful icon when active */
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            padding: 0 1.5rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 200px; /* Adjust based on expected content height */
+            padding: 0.5rem 1.5rem 1.5rem;
+        }
+
+        .faq-answer p {
+            margin-bottom: 0;
+            color: var(--gray);
+        }
+
+        /* Sponsors Section */
+        .sponsor-logos {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+            align-items: center; /* Center vertically if different font sizes */
+        }
+
+        .sponsor-name-item {
+            font-size: 1.8rem; /* Make names prominent */
+            font-weight: 600;
+            color: var(--light); /* Ensure visibility on dark background */
+            transition: color 0.3s ease, transform 0.3s ease;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .sponsor-name-item:hover {
+            color: var(--vibrant-yellow); /* Add a hover effect for names */
+            transform: translateY(-5px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-container,
+            .venue-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image,
+            .venue-image {
+                order: -1;
+                max-width: 600px;
+                margin: 0 auto;
+            }
+
+            .venue-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: var(--header-bg);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 2rem;
+                transition: all 0.5s ease;
+            }
+
+            nav ul.active {
+                left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+
+            .countdown {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            .registration-form {
+                padding: 1.5rem;
+            }
+        }
+		
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-code logo-icon"></i>
+                <h1>ThinkWeb 2025</h1>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#agenda">Agenda</a></li>
+                    <li><a href="#speakers">Speakers</a></li>
+                    <li><a href="#venue">Venue</a></li>
+                    <li><a href="#registration">Register</a></li>
+                    <li><a href="#sponsors">Sponsors</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container hero-content">
+            <h2>ThinkWeb 2025 Hackathon</h2>
+            <p>Join the most innovative minds for 48 hours of coding, collaboration, and creativity. Shape the future of web technology!</p>
+            <a href="#registration" class="cta">Register Now</a>
+            
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container about-container">
+            <div class="about-content">
+                <h2>About The Event</h2>
+                <p>ThinkWeb 2025 is the premier hackathon event for web developers, designers, and innovators. This year's theme focuses on "The Future of Web Experiences" with challenges in AI integration, immersive web, and sustainable computing.</p>
+                
+                <div class="about-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Innovate</h4>
+                            <p>Work on cutting-edge projects with the latest web technologies and frameworks.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Collaborate</h4>
+                            <p>Join forces with talented individuals from diverse backgrounds and skill sets.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="feature-content">
+                            <h4>Compete</h4>
+                            <p>Showcase your skills and win amazing prizes from our sponsors.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Hackathon Team Working">
+            </div>
+        </div>
+    </section>
+
+    <section id="agenda">
+        <div class="container">
+            <h2>Event Agenda</h2>
+            <p>Here's what you can expect during the 48-hour hackathon experience.</p>
+            
+            <div class="agenda-tabs">
+                <button class="tab-btn active" data-tab="day1">Day 1</button>
+                <button class="tab-btn" data-tab="day2">Day 2</button>
+                <button class="tab-btn" data-tab="day3">Finale</button>
+            </div>
+            
+            <div class="agenda-items active" id="day1">
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <i class="far fa-clock"></i> 9:00 AM - 10:00 AM
+                    </div>
+                    <h3 class="agenda-title">Registration & Breakfast</h3>
+                    <p class="agenda-description">Check-in, grab some food, and meet your fellow participants.</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <i class="far fa-clock"></i> 10:00 AM - 10:30 AM
+                    </div>
+                    <h3 class="agenda-title">Opening Ceremony</h3>
+                    <p class="agenda-description">Welcome address and overview of the event.</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <i class="far fa-clock"></i> 10:30 AM - 11:30 AM
+                    </div>
+                    <h3 class="agenda-title">Keynote: Future of Web</h3>
+                    <p class="agenda-speaker">by Jane Smith, CTO of WebFuture Inc.</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <i class="far fa-clock"></i> 11:30 AM - 12:00 PM
+                    </div>
+                    <h3 class="agenda-title">Team Formation</h3>
+                    <p class="agenda-description">Find your perfect team or join an existing one.</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <i class="far fa-clock"></i> 12:00 PM - 12:30 PM
+                    </div>
+                    <h3 class="agenda-title">Challenge Announcement</h3>
+                    <p class="agenda-description">Learn about this year's competition tracks.</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <i class="far fa-clock"></i> 12:30 PM - 2:30 PM
+                    </div>
+                    <h3 class="agenda-title">Hacking Begins!</h3>
+                    <p class="agenda-description">Start working on your projects.</p>
+                </div>
+            </div>
+            
+            <div class="agenda-items" id="day2">
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <i class="far fa-clock"></i> 8:00 AM - 9:00 AM
+                    </div>
+                    <h3 class="agenda-title">Breakfast & Morning Check-in</h3>
+                    <p class="agenda-description">Fuel up for another day of hacking.</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <i class="far fa-clock"></i> 9:00 AM - 10:00 AM
+                    </div>
+                    <h3 class="agenda-title">Tech Talk: Web3 & Blockchain</h3>
+                    <p class="agenda-speaker">by Alex Johnson, Blockchain Architect</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <i class="far fa-clock"></i> 10:00 AM - 12:00 PM
+                    </div>
+                    <h3 class="agenda-title">Workshop: AI for Web Devs</h3>
+                    <p class="agenda-speaker">by Dr. Sarah Chen, AI Researcher</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <i class="far fa-clock"></i> 12:00 PM - 1:00 PM
+                    </div>
+                    <h3 class="agenda-title">Lunch & Networking</h3>
+                    <p class="agenda-description">Connect with sponsors and mentors.</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <i class="far fa-clock"></i> 1:00 PM - 6:00 PM
+                    </div>
+                    <h3 class="agenda-title">Continued Hacking</h3>
+                    <p class="agenda-description">Make progress on your projects with mentor support.</p>
+                </div>
+            </div>
+            
+            <div class="agenda-items" id="day3">
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <i class="far fa-clock"></i> 9:00 AM - 10:00 AM
+                    </div>
+                    <h3 class="agenda-title">Final Hacking Hours</h3>
+                    <p class="agenda-description">Last chance to polish your projects.</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <i class="far fa-clock"></i> 10:00 AM - 12:00 PM
+                    </div>
+                    <h3 class="agenda-title">Project Submission</h3>
+                    <p class="agenda-description">Submit your final projects for judging.</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <i class="far fa-clock"></i> 12:00 PM - 1:00 PM
+                    </div>
+                    <h3 class="agenda-title">Lunch & Project Expo</h3>
+                    <p class="agenda-description">Check out what other teams have built.</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <i class="far fa-clock"></i> 1:00 PM - 3:00 PM
+                    </div>
+                    <h3 class="agenda-title">Final Presentations</h3>
+                    <p class="agenda-description">Teams present to judges.</p>
+                </div>
+                <div class="agenda-item">
+                    <div class="agenda-time">
+                        <i class="far fa-clock"></i> 3:00 PM - 4:00 PM
+                    </div>
+                    <h3 class="agenda-title">Closing Ceremony & Awards</h3>
+                    <p class="agenda-description">Winners announced and prizes awarded.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="speakers">
+        <div class="container">
+            <h2>Featured Speakers</h2>
+            <p>Learn from industry leaders and technology experts.</p>
+            
+            <div class="speakers-grid">
+                <div class="speaker-card">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Jane Smith" class="speaker-img">
+                    <h3 class="speaker-name">Jane Smith</h3>
+                    <p class="speaker-title">CTO, WebFuture Inc.</p>
+                    <p class="speaker-bio">Pioneer in web performance optimization and author of "The Fast Web".</p>
+                    <div class="speaker-social">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fas fa-globe"></i></a>
+                    </div>
+                </div>
+                
+                <div class="speaker-card">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Alex Johnson" class="speaker-img">
+                    <h3 class="speaker-name">Alex Johnson</h3>
+                    <p class="speaker-title">Blockchain Architect</p>
+                    <p class="speaker-bio">Leading expert in decentralized web applications and Web3 technologies.</p>
+                    <div class="speaker-social">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fas fa-globe"></i></a>
+                    </div>
+                </div>
+                
+                <div class="speaker-card">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Dr. Sarah Chen" class="speaker-img">
+                    <h3 class="speaker-name">Dr. Sarah Chen</h3>
+                    <p class="speaker-title">AI Researcher</p>
+                    <p class="speaker-bio">Specializing in AI applications for web development and user experience.</p>
+                    <div class="speaker-social">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-globe"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="venue">
+        <div class="container">
+            <h2>Event Venue</h2>
+            <p>We are excited to host ThinkWeb 2025 at a premier location designed for innovation and collaboration.</p>
+            
+            <div class="venue-grid">
+                <div class="venue-card">
+                    <h3><i class="fas fa-building"></i> Tech Convention Center</h3>
+                    <p>123 Innovation Drive, Tech City, TC 12345</p>
+                    <p>Our venue boasts cutting-edge facilities, high-speed internet, and spacious halls perfect for hacking and networking. It's easily accessible by public transport and offers ample parking.</p>
+                </div>
+                
+                <div class="venue-card">
+                    <h3><i class="fas fa-info-circle"></i> Key Features</h3>
+                    <p><i class="fas fa-wifi"></i> High-Speed Wi-Fi available throughout the venue.</p>
+                    <p><i class="fas fa-utensils"></i> Diverse food and beverage options for all dietary needs.</p>
+                    <p><i class="fas fa-handshake"></i> Dedicated networking zones for participants and mentors.</p>
+                    <p><i class="fas fa-parking"></i> Ample parking space (paid) and excellent public transport links.</p>
+                </div>
+            </div>
+
+            <div class="venue-map-wrapper">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.203648174092!2d144.9630573153163!3d-37.81627917975191!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642b56417fec7%3A0x6b77242c7102b336!2sMelbourne%20Convention%20and%20Exhibition%20Centre!5e0!3m2!1sen!2sau!4v1628172922123!5m2!1sen!2sau" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <p style="text-align: center; margin-top: 1.5rem;"><i class="fas fa-directions"></i> <a href="https://maps.app.goo.gl/YourVenueDirectionsLink" target="_blank">Get Directions on Google Maps</a></p>
+        </div>
+    </section>
+
+    <section id="registration">
+        <div class="container registration-container">
+            <h2>Register Now</h2>
+            <p>Secure your spot at ThinkWeb 2025 today!</p>
+            <div class="registration-form">
+                <form>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company/Organization</label>
+                        <input type="text" id="company" name="company" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="ticket-type">Ticket Type</label>
+                        <select id="ticket-type" name="ticket-type" class="form-control">
+                            <option value="general">General Admission - $199</option>
+                            <option value="student">Student - $99</option>
+                            <option value="vip">VIP (Includes networking dinner) - $399</option>
+                            <option value="virtual">Virtual Attendance - $49</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="dietary">Dietary Restrictions (if any)</label>
+                        <input type="text" id="dietary" name="dietary" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="comments">Special Requests</label>
+                        <textarea id="comments" name="comments" rows="3" class="form-control"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Complete Registration</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="sponsors" id="sponsors">
+        <div class="container">
+            <h2>Our Sponsors</h2>
+            <p>We're grateful to our sponsors for making this event possible.</p>
+            <div class="sponsor-logos">
+                <h3 class="sponsor-name-item">TechCorp</h3>
+                <h3 class="sponsor-name-item">InnovateCo</h3>
+                <h3 class="sponsor-name-item">FutureTech</h3>
+                <h3 class="sponsor-name-item">DigitalSolutions</h3>
+                <h3 class="sponsor-name-item">CloudNine</h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">What is the dress code for the event? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">
+                        <p>The dress code is business casual. Comfortable attire is recommended as you'll be moving between sessions and networking.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Is there parking available at the venue? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">
+                        <p>Yes, there is paid parking available at the convention center. We also recommend using ride-sharing services or public transportation.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Can I get a refund if I can't attend? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">
+                        <p>Refunds are available up to 30 days before the event. After that date, tickets are non-refundable but can be transferred to another person.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Will the sessions be recorded? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">
+                        <p>Yes, most sessions will be recorded and made available to registered attendees after the event.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Are there group discounts available? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">
+                        <p>Yes, we offer discounts for groups of 5 or more. Please contact us at groups@techsummit.com for more information.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ThinkWeb 2025</h3>
+                    <p>The premier technology conference bringing together innovators and thought leaders from around the world.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#agenda">Agenda</a></li>
+                        <li><a href="#speakers">Speakers</a></li>
+                        <li><a href="#venue">Venue</a></li>
+                        <li><a href="#sponsors">Sponsors</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> info@thinkweb2025.com</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Innovation Drive, Tech City</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates and announcements.</p>
+                    <form>
+                        <div class="form-group">
+                            <input type="email" placeholder="Your email address" required class="form-control">
+                        </div>
+                        <button type="submit" class="submit-btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 ThinkWeb. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.querySelector('i').classList.toggle('fa-bars');
+            mobileMenuBtn.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // Close mobile menu when a nav link is clicked
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+                mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // Countdown Timer
+        const countdownDate = new Date("October 26, 2025 09:00:00").getTime();
+
+        const x = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = String(days).padStart(2, '0');
+            document.getElementById("hours").innerHTML = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerHTML = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerHTML = String(seconds).padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("days").innerHTML = "00";
+                document.getElementById("hours").innerHTML = "00";
+                document.getElementById("minutes").innerHTML = "00";
+                document.getElementById("seconds").innerHTML = "00";
+                // Optionally, display a message that the event has started/ended
+            }
+        }, 1000);
+
+        // Agenda Tabs functionality
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const agendaItemsContainers = document.querySelectorAll('.agenda-items');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tab = button.dataset.tab;
+
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                agendaItemsContainers.forEach(container => {
+                    if (container.id === tab) {
+                        container.classList.add('active');
+                    } else {
+                        container.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // FAQ functionality
+        const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const item = question.parentElement;
+                    item.classList.toggle('active');
+                    
+                    // Close other open items
+                    faqQuestions.forEach(q => {
+                        if (q !== question && q.parentElement.classList.contains('active')) {
+                            q.parentElement.classList.remove('active');
+                        }
+                    });
+                });
+            });
+            
+            // Smooth scrolling for navigation
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - (document.querySelector('header').offsetHeight), // Adjust for fixed header
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+    </script>
+</body>
+</html>
